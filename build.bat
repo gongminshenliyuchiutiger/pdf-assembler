@@ -1,5 +1,2 @@
-
-pyinstaller --noconfirm --onefile --windowed --name "pdf-assembler" --clean ^
-    --hidden-import=PySide6.QtXml ^
-    --collect-all=fitz ^
-    main.py
+@echo off
+pyinstaller --noconfirm --clean pdf-assembler.spec
