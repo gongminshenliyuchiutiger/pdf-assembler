@@ -194,11 +194,15 @@ class PDFEditor(QMainWindow):
         footer_vbox.setSpacing(1)
 
         fb_url = "https://www.facebook.com/happyliyuchilltiger/"
-        btn_fb = QPushButton(fa_icon("facebook", "#64748b", 12), " 快樂鯉魚秋老虎")
+        icon_fb_normal = fa_icon("facebook", "#94a3b8", 13)
+        icon_fb_hover = fa_icon("facebook", "#475569", 13)
+        btn_fb = QPushButton(icon_fb_normal, " 快樂鯉魚秋老虎")
         btn_fb.setObjectName("SocialLinkBtn")
-        btn_fb.setIconSize(QSize(12, 12))
+        btn_fb.setIconSize(QSize(13, 13))
         btn_fb.setCursor(Qt.PointingHandCursor)
         btn_fb.setToolTip(f"前往 Facebook 粉絲專頁：{fb_url}")
+        btn_fb.enterEvent = lambda e: (btn_fb.setIcon(icon_fb_hover), QPushButton.enterEvent(btn_fb, e))
+        btn_fb.leaveEvent = lambda e: (btn_fb.setIcon(icon_fb_normal), QPushButton.leaveEvent(btn_fb, e))
         btn_fb.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(fb_url)))
 
         fb_row = QHBoxLayout()

@@ -309,14 +309,18 @@ QLabel#CopyrightLabel {
 QPushButton#SocialLinkBtn {
     background-color: transparent;
     border: none;
-    color: #64748b;
+    color: #94a3b8;
     font-size: 11px;
     font-weight: 500;
     padding: 1px 6px;
 }
 QPushButton#SocialLinkBtn:hover {
-    color: #2563eb;
-    text-decoration: underline;
+    color: #475569;
+    text-decoration: none;
+    background-color: transparent;
+}
+QPushButton#SocialLinkBtn:pressed {
+    color: #334155;
     background-color: transparent;
 }
 QSplitter::handle {

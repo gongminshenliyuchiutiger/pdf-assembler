@@ -274,29 +274,35 @@ def _draw_angles_up(p: QPainter, c: QColor) -> None:
 
 
 def _draw_facebook(p: QPainter, c: QColor) -> None:
-    """Font Awesome 風格低調單色 Facebook 圓角方框圖示。"""
+    """Font Awesome 標準圓形 Facebook 圖示（實心圓底＋鏤空 f）。"""
     p.setPen(Qt.NoPen)
     p.setBrush(c)
-    # 繪製圓角矩形背景並以透明/鏤空或純 f 字形呈現：採用極簡實心 f 字形最典雅低調
+    p.drawEllipse(2.0, 2.0, 20.0, 20.0)
+
+    # 使用 Clear 模式將標準 f 字形鏤空至圓形下緣
+    p.save()
+    p.setCompositionMode(QPainter.CompositionMode_Clear)
+    p.setBrush(Qt.black)
     path = QPainterPath()
-    path.moveTo(15.5, 4)
-    path.lineTo(13.0, 4)
-    path.cubicTo(10.6, 4, 9.4, 5.4, 9.4, 7.8)
-    path.lineTo(9.4, 10.2)
-    path.lineTo(7.2, 10.2)
-    path.lineTo(7.2, 13.0)
-    path.lineTo(9.4, 13.0)
-    path.lineTo(9.4, 20.5)
-    path.lineTo(12.4, 20.5)
-    path.lineTo(12.4, 13.0)
-    path.lineTo(15.0, 13.0)
-    path.lineTo(15.5, 10.2)
-    path.lineTo(12.4, 10.2)
-    path.lineTo(12.4, 8.1)
-    path.cubicTo(12.4, 7.2, 12.8, 6.7, 13.9, 6.7)
-    path.lineTo(15.5, 6.7)
+    path.moveTo(15.6, 8.2)
+    path.lineTo(13.8, 8.2)
+    path.cubicTo(13.2, 8.2, 13.0, 8.5, 13.0, 9.2)
+    path.lineTo(13.0, 11.0)
+    path.lineTo(15.5, 11.0)
+    path.lineTo(15.1, 13.7)
+    path.lineTo(13.0, 13.7)
+    path.lineTo(13.0, 22.2)
+    path.lineTo(10.3, 22.2)
+    path.lineTo(10.3, 13.7)
+    path.lineTo(8.3, 13.7)
+    path.lineTo(8.3, 11.0)
+    path.lineTo(10.3, 11.0)
+    path.lineTo(10.3, 8.8)
+    path.cubicTo(10.3, 6.7, 11.5, 5.5, 13.6, 5.5)
+    path.cubicTo(14.5, 5.5, 15.2, 5.6, 15.6, 5.7)
     path.closeSubpath()
     p.drawPath(path)
+    p.restore()
 
 
 def _draw_minus(p: QPainter, c: QColor) -> None:
